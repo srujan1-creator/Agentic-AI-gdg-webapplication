@@ -1,0 +1,28 @@
+# Google Cloud SDK / installation artifacts
+google-cloud-cli.zip
+gcloud-sdk/
+
+# Python cache & virtualenv
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# Database and secrets
+.env
+*.db
+# Let's commit apl_cx.db if it is the pre-seeded SQLite database for the event,
+# but we can exclude other random databases. Wait, the summary says apl_cx.db
+# is pre-seeded and active. Let's make sure it is included if we want it,
+# or we can keep it out if we want to seed it on startup.
+# Wait, let's keep SQLite out of git, but let's check if we want to include apl_cx.db.
+# In Python, we have database.py which automatically seeds the db if it doesn't exist.
+# So we can safely ignore the SQLite db file.
+apl_cx.db
+
+# OS specific files
+.DS_Store
+Thumbs.db

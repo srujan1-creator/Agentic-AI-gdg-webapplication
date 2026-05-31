@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeVoice CX - Voice-First Agentic Guest Concierge</title>
+    
+    <!-- Meta tags for premium SEO alignment -->
+    <meta name="description" content="A state-of-the-art voice-first AI Agent Concierge and Real-time CRM platform for the GDG Agentic Premier League, Hyderabad.">
+    <meta name="author" content="APL Developer">
+    
+    <!-- Custom Style Links -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    
+    <!-- Inline SVG definitions for visual clarity -->
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- --- App Header --- -->
+        <header class="app-header" id="app-header-nav">
+            <div class="brand-section">
+                <div class="brand-logo-orb">
+                    <div class="mini-orb-core"></div>
+                    <div class="mini-orb-ring ring-a"></div>
+                    <div class="mini-orb-ring ring-b"></div>
+                </div>
+                <h1 class="brand-title">VibeVoice <span style="font-weight: 300;">CX</span></h1>
+                <span class="brand-badge" id="brand-badge-label">APL Hyderabad</span>
+            </div>
+            
+            <nav class="nav-tabs" aria-label="Main Navigation">
+                <button class="tab-btn active" onclick="switchTab('voice-portal-tab')" id="nav-btn-voice">Voice Concierge</button>
+                <button class="tab-btn" onclick="switchTab('ticket-desk-tab')" id="nav-btn-tickets">🎫 Ticket Desk</button>
+                <button class="tab-btn" onclick="switchTab('db-admin-tab')" id="nav-btn-admin">Database Admin</button>
+                <button class="tab-btn" onclick="switchTab('settings-tab')" id="nav-btn-settings">Settings</button>
+                <button class="tab-btn" onclick="toggleIsometric3D()" id="nav-btn-3d" style="background: rgba(236, 72, 153, 0.12); border: 1px solid rgba(236, 72, 153, 0.35); color: var(--neon-pink); margin-left: 0.5rem; font-weight: 800;" title="Toggle Futuristic Isometric 3D Scene">✨ 3D Hologram</button>
+            </nav>
+        </header>
+
+        <!-- --- Live APL Scoreboard Banner (Cricket commentary Mode) --- -->
+        <div class="cricket-banner-overlay" id="cricket-scoreboard">
+            <div class="scoreboard-score">
+                <span>🏏 APL COMMENTARY MODE ON</span>
+                <span style="font-size: 0.8rem; background: var(--color-gold); color: #000; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 800;">LIVE</span>
+            </div>
+            <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">
+                Cricket Commentator Agent stands ready at the bowling crease!
+            </div>
+        </div>
+
+        <!-- --- Main Content Grid --- -->
+        <main class="main-grid">
+            
+            <!-- ==========================================
+                 LEFT PANEL: FUTURISTIC SMARTPHONE PORTAL (WITH HOLOGRAM 3D CAPABILITIES)
+                 ========================================== -->
+            <section class="hologram-section" id="hologram-viewport-section">
+                
+                <div class="hologram-scene" id="hologram-scene-wrapper">
+                    
+                    <!-- Dotted SVG Connecting Lines (warped in 3D perspective) -->
+                    <svg class="hologram-connectors" viewBox="0 0 900 720">
+                        <!-- Left Phone to Red Card (left-top) -->
+                        <path d="M 180 220 Q 80 150 20 100" fill="none" stroke="url(#red-glow-grad)" stroke-width="2" stroke-dasharray="4,4"/>
+                        <!-- Left Phone to Blue Mic (center-left) -->
+                        <path d="M 180 300 Q 230 300 270 280" fill="none" stroke="url(#blue-glow-grad)" stroke-width="2" stroke-dasharray="4,4"/>
+                        <!-- Left Phone to Red Power (bottom-left) -->
+                        <path d="M 120 480 Q 85 500 50 520" fill="none" stroke="url(#red-glow-grad)" stroke-width="2" stroke-dasharray="4,4"/>
+                        
+                        <!-- Right Phone to Blue Card (right-top) -->
+                        <path d="M 680 220 Q 780 150 840 100" fill="none" stroke="url(#blue-glow-grad)" stroke-width="2" stroke-dasharray="4,4"/>
+                        <!-- Right Phone to Orange Search (center-right) -->
+                        <path d="M 660 300 Q 610 300 580 280" fill="none" stroke="url(#pink-glow-grad)" stroke-width="2" stroke-dasharray="4,4"/>
+                        
+                        <!-- Bottom Pink Card to both phones -->
+                        <path d="M 220 480 Q 300 540 450 560" fill="none" stroke="url(#pink-glow-grad)" stroke-width="2" stroke-dasharray="4,4"/>
+                        <path d="M 600 480 Q 520 540 450 560" fill="none" stroke="url(#pink-glow-grad)" stroke-width="2" stroke-dasharray="4,4"/>
+                        
+                        <!-- Gradient Definitions -->
+                        <defs>
+                            <linearGradient id="red-glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fff" stop-opacity="0.8"/>
+                                <stop offset="100%" stop-color="var(--neon-pink)" stop-opacity="0.2"/>
+                            </linearGradient>
+                            <linearGradient id="blue-glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fff" stop-opacity="0.8"/>
+                                <stop offset="100%" stop-color="var(--neon-cyan)" stop-opacity="0.2"/>
+                            </linearGradient>
+                            <linearGradient id="pink-glow-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fff" stop-opacity="0.8"/>
+                                <stop offset="100%" stop-color="var(--neon-gold)" stop-opacity="0.2"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+
+                    <!-- Smartphone Device Mockup -->
+                    <div class="phone-device-mockup" id="phone-3d-target">
+                        <!-- Futuristic iOS/Android Notch Bar -->
+                        <div class="phone-status-bar">
+                            <span id="notch-time-display">07:55 PM</span>
+                            <div class="status-bar-icons">
+                                <span>📶</span>
+                                <span>📡</span>
+                                <span>🔋 88%</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Dribbble Mockup Screen -->
+                        <div class="voice-assistant-screen">
+                            <!-- Watermark background "UX" -->
+                            <div class="ux-watermark">UX</div>
+                            <!-- Screen Header -->
+                            <div class="screen-header">
+                                <button class="circle-action-btn" id="commentary-toggle-btn-custom" onclick="toggleCommentaryMode()" title="Toggle Cricket Commentary Vibe">
+                                    <span class="btn-icon" style="font-size: 0.95rem;">🏏</span>
+                                </button>
+                                <span class="screen-title">Voice Analysis</span>
+                                <button class="circle-action-btn" onclick="switchTab('db-admin-tab')" title="Database Administration">
+                                    <span class="btn-icon" style="font-size: 0.95rem;">☰</span>
+                                </button>
+                            </div>
+
+                            <!-- Screen Body -->
+                            <div class="screen-body">
+                                <div class="status-indicator" id="mic-status-label">TAP MIC TO CONNECT</div>
+                                
+                                <!-- Dynamic High-Graphics HTML5 Canvas Plasma Orb -->
+                                <div class="cosmic-orb-system" id="orb-system-box" style="margin: 0.5rem auto; position: relative;">
+                                    <canvas id="plasma-orb-canvas" width="280" height="280" style="display: block; max-width: 100%; max-height: 100%;"></canvas>
+                                </div>
+
+                                <!-- Speech Transcript Captions -->
+                                <div class="caption-text-box">
+                                    <p class="caption-primary" id="caption-speech-text">
+                                        Speak to register, request refreshments, or log support complaints instantly. Powered by Gemini Advanced AI.
+                                    </p>
+                                </div>
+
+                                <!-- Collapsible Log Drawer -->
+                                <div class="transcripts-drawer" id="transcripts-history-drawer">
+                                    <button class="drawer-toggle-btn" onclick="toggleTranscriptsDrawer()" id="drawer-toggle-btn-ctrl">
+                                        <span style="letter-spacing: 0.05em;">VIEW VOICE DIALOG LOG</span>
+                                        <span class="arrow-icon" id="drawer-arrow-indicator" style="transition: transform 0.3s;">▼</span>
+                                    </button>
+                                    <div class="drawer-content" id="drawer-content-box">
+                                        <div class="transcripts-box" id="transcripts-chat-container">
+                                            <div class="bubble agent-bubble">
+                                                <div class="bubble-meta">VibeVoice Concierge</div>
+                                                Welcome to GDG Agentic Premier League Hyderabad! Tap the microphone to talk with me.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Screen Footer -->
+                            <div class="screen-footer">
+                                <button class="small-ctrl-btn" onclick="triggerQuickQuery('What is on the schedule for today?')" title="View event schedule">
+                                    <span class="btn-icon" style="font-size: 0.9rem;">📅</span>
+                                </button>
+                                
+                                <button class="main-mic-btn" id="mic-trigger-btn" onclick="toggleSpeechRecording()" title="Click to speak">
+                                    <svg class="mic-svg" viewBox="0 0 24 24">
+                                        <path d="M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z" />
+                                    </svg>
+                                </button>
+                                
+                                <button class="small-ctrl-btn" onclick="stopSpeechSynthesis()" title="Stop AI Voice synthesis">
+                                    <span class="btn-icon" style="font-size: 0.85rem; font-weight: 800;">✕</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smartphone Device Mockup (UI / Live CRM Screen) -->
+                    <div class="phone-device-mockup phone-device-mockup-ui" id="phone-3d-target-ui">
+                        <div class="phone-status-bar">
+                            <span class="notch-time-display-ui" id="notch-time-display-ui">07:55 PM</span>
+                            <div class="status-bar-icons">
+                                <span>📶</span>
+                                <span>📡</span>
+                                <span>🔋 92%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="voice-assistant-screen ui-screen">
+                            <div class="screen-header">
+                                <button class="circle-action-btn" title="Refresh Dashboard" onclick="refreshDashboardData()">
+                                    <span class="btn-icon">🔄</span>
+                                </button>
+                                <span class="screen-title" style="color: var(--neon-cyan);">APL CRM LIVE</span>
+                                <button class="circle-action-btn" title="Go to Tickets Tab" onclick="switchTab('voice-portal-tab'); switchSubTab('sub-tab-tickets');">
+                                    <span class="btn-icon">🎫</span>
+                                </button>
+                            </div>
+                            
+                            <div class="screen-body ui-body" style="padding: 0.5rem 0; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 0.5rem; position: relative;">
+                                <!-- Watermark background "UI" -->
+                                <div class="ui-watermark">UI</div>
+                                
+                                <!-- Mini Metrics Grid -->
+                                <div class="mini-metrics-panel" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 16px; padding: 0.55rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; z-index: 5; margin-bottom: 0.2rem;">
+                                    <div style="border-right: 1px solid rgba(255,255,255,0.05); padding-right: 0.25rem;">
+                                        <div style="font-size: 0.52rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">CSAT RATING</div>
+                                        <div id="ui-phone-csat" style="font-size: 0.95rem; font-weight: 900; color: var(--neon-gold); margin-top: 0.1rem;">3.0 / 5.0</div>
+                                    </div>
+                                    <div style="padding-left: 0.25rem;">
+                                        <div style="font-size: 0.52rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em;">ACTIVE ORDERS</div>
+                                        <div id="ui-phone-orders" style="font-size: 0.95rem; font-weight: 900; color: var(--neon-cyan); margin-top: 0.1rem;">0 Orders</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Recent Attendees feed inside the phone! -->
+                                <div class="mini-feed-section" style="z-index: 5; display: flex; flex-direction: column; gap: 0.3rem;">
+                                    <div style="font-size: 0.62rem; color: var(--text-secondary); font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;">Recent Attendees</div>
+                                    <div class="mini-feed-list" id="ui-phone-attendees-feed" style="display: flex; flex-direction: column; gap: 0.35rem; max-height: 125px; overflow-y: auto;">
+                                        <div class="mini-feed-item" style="display: flex; align-items: center; gap: 0.4rem; background: rgba(0,0,0,0.3); padding: 0.35rem 0.5rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.03);">
+                                            <span style="font-size: 0.75rem;">👤</span>
+                                            <div style="flex-grow: 1;">
+                                                <div style="font-size: 0.68rem; font-weight: 700; color: #fff;">No Guests Yet</div>
+                                                <div style="font-size: 0.58rem; color: var(--text-muted);">Waiting for check-in</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Active Tickets / Complaints feed inside the phone! -->
+                                <div class="mini-feed-section" style="z-index: 5; display: flex; flex-direction: column; gap: 0.3rem;">
+                                    <div style="font-size: 0.62rem; color: var(--text-secondary); font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;">Active Complaints</div>
+                                    <div class="mini-feed-list" id="ui-phone-tickets-feed" style="display: flex; flex-direction: column; gap: 0.35rem; max-height: 100px; overflow-y: auto;">
+                                        <div class="mini-feed-item" style="display: flex; align-items: center; gap: 0.4rem; background: rgba(0,0,0,0.3); padding: 0.35rem 0.5rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.03);">
+                                            <span style="color: var(--neon-cyan); font-size: 0.75rem;">✔️</span>
+                                            <div style="flex-grow: 1;">
+                                                <div style="font-size: 0.68rem; font-weight: 700; color: #fff;">System Idle</div>
+                                                <div style="font-size: 0.58rem; color: var(--text-muted);">All tickets resolved</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="screen-footer ui-screen-footer" style="display: flex; justify-content: center; align-items: center; z-index: 5; margin-top: 0.25rem;">
+                                <button class="submit-btn" onclick="switchTab('voice-portal-tab'); toggleIsometric3D();" style="width: 100%; font-size: 0.7rem; padding: 0.45rem; background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet)); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; border-radius: 10px; border: none; cursor: pointer; color: white;">
+                                    Show Flat Dashboard ›
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FLOATING 3D CIRCULAR ACTION NODES -->
+                    <!-- 1. Red Power Icon (bottom-left UX phone) -->
+                    <div class="holo-icon red-power" id="holo-icon-power" title="System Power Status">
+                        <span>🔌</span>
+                    </div>
+                    <!-- 2. Blue Mic Icon (center UX phone) -->
+                    <div class="holo-icon blue-mic" id="holo-icon-mic" title="Voice Channel Active">
+                        <span>🎙️</span>
+                    </div>
+                    <!-- 3. Orange Search Icon (center UI phone) -->
+                    <div class="holo-icon orange-search" id="holo-icon-search" title="Database Search Query">
+                        <span>🔍</span>
+                    </div>
+                    <!-- 4. Blue Setting Icon (top UI phone) -->
+                    <div class="holo-icon blue-setting" id="holo-icon-setting" title="CRM Engine Settings">
+                        <span>⚙️</span>
+                    </div>
+
+                    <!-- 3D FLOATING CARD 1: SENTIMENT STATISTICS (Red card) -->
+                    <div class="hologram-card red-card" id="holo-card-stats">
+                        <div class="holo-card-header">
+                            <span class="holo-card-title">STATISTICS</span>
+                            <span class="holo-card-time" id="holo-stat-time">18:25</span>
+                        </div>
+                        <div class="holo-card-body">
+                            <!-- SVG Mini Sparkline chart -->
+                            <svg class="holo-sparkline" viewBox="0 0 100 40">
+                                <path d="M 0 35 Q 25 10 50 25 T 100 5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M 0 35 Q 25 10 50 25 T 100 5 L 100 40 L 0 40 Z" fill="url(#pink-spark-glow)" opacity="0.2"/>
+                                <defs>
+                                    <linearGradient id="pink-spark-glow" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#fff"/>
+                                        <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="holo-stat-row">
+                                <span class="holo-stat-val" id="holo-sentiment-val">Neutral</span>
+                                <span class="holo-stat-change" id="holo-sentiment-score">+3.0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D FLOATING CARD 2: REFRESHMENTS DIAGRAM (Blue card) -->
+                    <div class="hologram-card blue-card" id="holo-card-diagram">
+                        <div class="holo-card-header">
+                            <span class="holo-card-title">DIAGRAM</span>
+                            <span class="holo-card-badge" id="holo-orders-badge">Active</span>
+                        </div>
+                        <div class="holo-card-body">
+                            <!-- Mini bar chart representing active orders -->
+                            <div class="holo-bars">
+                                <div class="holo-bar" style="height: 40%;"></div>
+                                <div class="holo-bar" style="height: 70%;"></div>
+                                <div class="holo-bar" style="height: 50%;"></div>
+                                <div class="holo-bar" style="height: 85%;"></div>
+                                <div class="holo-bar" style="height: 60%;"></div>
+                            </div>
+                            <div class="holo-stat-row">
+                                <span class="holo-stat-val" id="holo-orders-val">0 Orders</span>
+                                <span class="holo-stat-change" style="color: var(--neon-cyan);">+100%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3D FLOATING CARD 3: ACTIVE USER PROFILE (Pink card) -->
+                    <div class="hologram-card pink-card" id="holo-card-user">
+                        <div class="holo-card-header">
+                            <span class="holo-card-title">ATTENDEE</span>
+                            <span class="holo-card-role" id="holo-user-role" style="font-size: 0.65rem; color: var(--neon-gold); font-weight: 800;">APL Guest</span>
+                        </div>
+                        <div class="holo-card-body" style="display: flex; align-items: center; gap: 0.65rem;">
+                            <!-- Circle User Avatar -->
+                            <div class="holo-user-avatar">
+                                <span>👤</span>
+                            </div>
+                            <div style="flex-grow:1; min-width: 0;">
+                                <div class="holo-user-name" id="holo-user-name">Not Registered</div>
+                                <div class="holo-user-company" id="holo-user-company">GDG Hyderabad</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 RIGHT PANEL: CONTROLLER SWITCHES (TABS)
+                 ========================================== -->
+            <section class="glass-panel" style="justify-content: flex-start; overflow: hidden; position: relative;" aria-labelledby="dynamic-panel-heading">
+                <h2 class="visual-hidden" id="dynamic-panel-heading" style="display: none;">Dynamic Analytics Dashboard</h2>
+
+                <!-- Horizontal sliding viewport for dashboard tabs -->
+                <div class="tabs-viewport">
+                    <div class="tabs-sliding-container" id="tabs-sliding-container">
+
+                        <!-- TABS CONTAINER 1: VOICE PORTAL (CRM AND DASHBOARD) -->
+                        <div class="tab-content-panel active" id="voice-portal-tab">
+                            
+                            <!-- Sentiment Row -->
+                            <div class="sentiment-row">
+                                <div class="sentiment-dial-panel">
+                                    <div class="sentiment-emoji" id="sentiment-emoji-face">😐</div>
+                                    <div class="sentiment-status-pill neutral" id="sentiment-status-pill">NEUTRAL</div>
+                                </div>
+                                <div class="sentiment-analytics">
+                                    <h3 style="font-size: 1rem; color: #fff; margin-bottom: 0.25rem;">Live Speaker Sentiment</h3>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;" id="sentiment-explanation-label">
+                                        System is idle. Waiting for voice metrics transcription.
+                                    </p>
+                                    <div style="display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 0.2rem;">
+                                        <span>Mood Score</span>
+                                        <span id="sentiment-score-value">3.0 / 5.0</span>
+                                    </div>
+                                    <div class="score-bar-bg">
+                                        <div class="score-bar-fill" id="sentiment-score-fill" style="width: 60%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Stats Cards Strip -->
+                            <div class="stats-strip">
+                                <div class="stat-card">
+                                    <div class="stat-label">Registrations</div>
+                                    <div class="stat-value" id="stat-total-attendees">0</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">Complaints</div>
+                                    <div class="stat-value" id="stat-total-tickets">0</div>
+                                </div>
+                                <div class="stat-card glow-card">
+                                    <div class="stat-label">Active Orders</div>
+                                    <div class="stat-value" id="stat-total-orders">0</div>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-label">CSAT Score</div>
+                                    <div class="stat-value" id="stat-avg-sentiment">3.0</div>
+                                </div>
+                            </div>
+
+                            <!-- CRM Analytics & Real-Time Action Log -->
+                            <div class="crm-lists-container">
+                                <div class="crm-header-row">
+                                    <h3 style="font-size: 1.1rem; color: #fff;">Operational Tracker</h3>
+                                    
+                                    <div class="crm-sub-tabs" aria-label="Filter operational trackers">
+                                        <button class="sub-tab-btn active" onclick="switchSubTab('sub-tab-tickets')">Tickets</button>
+                                        <button class="sub-tab-btn" onclick="switchSubTab('sub-tab-orders')">Orders</button>
+                                        <button class="sub-tab-btn" onclick="switchSubTab('sub-tab-attendees')">Attendees</button>
+                                    </div>
+                                </div>
+
+                                <!-- Sub Tab Sliding Viewport (Vertical sliding) -->
+                                <div class="sub-tabs-viewport" style="width: 100%; overflow: hidden; height: 330px; position: relative; border-radius: 16px;">
+                                    <div class="sub-tabs-sliding-container" id="sub-tabs-sliding-container" style="display: flex; flex-direction: column; height: 990px; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);">
+                                        
+                                        <!-- Sub Tab 1: Live Support Tickets Table -->
+                                        <div class="table-responsive-box sub-tab-pane" id="sub-tab-tickets" style="height: 330px; width: 100%; flex-shrink: 0; display: block !important; border: none; box-shadow: none;">
+                                            <table class="interactive-table" id="tickets-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>ID</th>
+                                                        <th>Complaint Description</th>
+                                                        <th>Priority</th>
+                                                        <th>Status</th>
+                                                        <th>Location</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No complaints logged yet.</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <!-- Sub Tab 2: Refreshments Orders Table -->
+                                        <div class="table-responsive-box sub-tab-pane" id="sub-tab-orders" style="height: 330px; width: 100%; flex-shrink: 0; display: block !important; border: none; box-shadow: none;">
+                                            <table class="interactive-table" id="orders-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>ID</th>
+                                                        <th>Refreshment Item</th>
+                                                        <th>Qty</th>
+                                                        <th>Location</th>
+                                                        <th>Status</th>
+                                                        <th>Action</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No refreshment orders placed.</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                        <!-- Sub Tab 3: Attendee Registrations Table -->
+                                        <div class="table-responsive-box sub-tab-pane" id="sub-tab-attendees" style="height: 330px; width: 100%; flex-shrink: 0; display: block !important; border: none; box-shadow: none;">
+                                            <table class="interactive-table" id="attendees-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>ID</th>
+                                                        <th>Name</th>
+                                                        <th>Email</th>
+                                                        <th>Company</th>
+                                                        <th>Role</th>
+                                                        <th>Registered At</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No attendees registered yet.</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TABS CONTAINER 2: TICKETS DESK -->
+                        <div class="tab-content-panel" id="ticket-desk-tab">
+                            <div class="panel-header">
+                                <h3 style="font-size: 1.1rem; color: #fff;">APL Registration & Ticket Desk</h3>
+                                <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">Hacker Passes Portal</span>
+                            </div>
+
+                            <!-- Informational instructions card (Where to book & receive) -->
+                            <div style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.12) 0%, rgba(139, 92, 246, 0.05) 100%); border: 1px solid rgba(6, 182, 212, 0.2); border-radius: 20px; padding: 1.5rem; display: flex; flex-direction: column; gap: 0.75rem; box-shadow: 0 8px 32px rgba(6, 182, 212, 0.05);">
+                                <h4 style="font-size: 1rem; color: var(--neon-cyan); display: flex; align-items: center; gap: 0.5rem; margin: 0;">
+                                    📌 Where to Book, Receive & Take Your Tickets?
+                                </h4>
+                                <p style="font-size: 0.82rem; color: var(--text-secondary); line-height: 1.55; margin: 0;">
+                                    Welcome to the <strong>GDG Agentic Premier League (APL) Hyderabad</strong>! To ensure a seamless entry experience at <strong>The Park, Hyderabad</strong>, please follow the simple guidelines below:
+                                </p>
+                                <ul style="font-size: 0.8rem; color: var(--text-secondary); margin-left: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; padding-left: 0.5rem;">
+                                    <li>🎙️ <strong>Voice Booking:</strong> Press the purple microphone button on the simulator left panel and say: <em>"Register Amit Sharma with email amit@gmail.com from Google as Expert Access"</em> to book hands-free.</li>
+                                    <li>✍️ <strong>Desk Booking:</strong> Use the <strong>Instant Digital Pass Registration</strong> form below to instantly generate your ticket.</li>
+                                    <li>📥 <strong>How to Receive & Take Tickets:</strong> Once registered, your neon digital pass with a unique barcode slides onto the screen. Click <strong>🖨️ Print Pass</strong> to save it as a PDF or print it. Show this digital pass on your phone at the <strong>Swag Stall / Entrance Desk</strong> at the venue to take your physical event badge, custom hacker lanyard, and premium GDG swags!</li>
+                                </ul>
+                            </div>
+
+                            <div class="admin-row-layout">
+                                <!-- Book a New Ticket Form -->
+                                <div class="admin-form-box">
+                                    <h4 style="font-size: 0.95rem; color: var(--color-primary); border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                                        Instant Digital Pass Registration
+                                    </h4>
+                                    <form id="visual-booking-form" onsubmit="bookVisualTicket(event)">
+                                        <div class="form-group">
+                                            <label for="book-name">Full Name</label>
+                                            <input type="text" id="book-name" class="form-input" placeholder="e.g. Amit Sharma" required>
+                                        </div>
+                                        <div class="form-group" style="margin-top: 0.65rem;">
+                                            <label for="book-email">Email Address</label>
+                                            <input type="email" id="book-email" class="form-input" placeholder="e.g. amit@gmail.com" required>
+                                        </div>
+                                        <div class="form-group" style="margin-top: 0.65rem;">
+                                            <label for="book-company">Company / Organization</label>
+                                            <input type="text" id="book-company" class="form-input" placeholder="e.g. Google (Optional)">
+                                        </div>
+                                        <div class="form-group" style="margin-top: 0.65rem;">
+                                            <label for="book-role">Hacker Role</label>
+                                            <select id="book-role" class="form-input" style="background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.07); width: 100%;">
+                                                <option value="Developer">Developer / Hacker</option>
+                                                <option value="GDE Access">Google Developer Expert (GDE)</option>
+                                                <option value="Organizer Squad">APL Organizer / Squad</option>
+                                                <option value="Student Gamer">Student Tech Enthusiast</option>
+                                            </select>
+                                        </div>
+                                        <button type="submit" class="submit-btn" style="margin-top: 1.25rem; width: 100%;">Book Ticket & Generate Pass ⚡</button>
+                                    </form>
+                                </div>
+
+                                <!-- Retrieve Existing Ticket Form -->
+                                <div class="admin-form-box" style="justify-content: flex-start; height: fit-content;">
+                                    <h4 style="font-size: 0.95rem; color: var(--color-secondary); border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                                        Retrieve Existing Ticket Pass
+                                    </h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem; line-height: 1.45;">
+                                        Registered already by talking to VibeVoice or via visual booking? Enter your email address to retrieve your neon barcode pass.
+                                    </p>
+                                    <form id="visual-retrieve-form" onsubmit="retrieveVisualTicket(event)">
+                                        <div class="form-group">
+                                            <label for="retrieve-email">Registered Email Address</label>
+                                            <input type="email" id="retrieve-email" class="form-input" placeholder="e.g. amit@gmail.com" required>
+                                        </div>
+                                        <button type="submit" class="submit-btn" style="margin-top: 1.25rem; width: 100%; background: linear-gradient(135deg, var(--neon-cyan), var(--neon-violet));">Retrieve Pass 🎫</button>
+                                    </form>
+                                    <div id="retrieve-status-message" style="margin-top: 0.75rem; font-size: 0.82rem; text-align: center; font-weight: 600;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TABS CONTAINER 3: DATABASE ADMIN (CRUD FOR FAQS & SCHEDULES) -->
+                        <div class="tab-content-panel" id="db-admin-tab">
+                            <div class="panel-header">
+                                <h3 style="font-size: 1.1rem; color: #fff;">Knowledge Base & Seeding Admin</h3>
+                                <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">SQLite Database Manager</span>
+                            </div>
+
+                            <div class="admin-row-layout">
+                                
+                                <!-- Add Custom FAQ Form -->
+                                <div class="admin-form-box">
+                                    <h4 style="font-size: 0.95rem; color: var(--color-primary); border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 0.5rem; margin-bottom: 0.5rem;">
+                                        Add Custom FAQ / Knowledge
+                                    </h4>
+                                    <form id="faq-crud-form" onsubmit="addCustomFAQ(event)">
+                                        <div class="form-group">
+                                            <label for="faq-question">User Question Trigger</label>
+                                            <input type="text" id="faq-question" class="form-input" placeholder="e.g. Where are rest rooms located?" required>
+                                        </div>
+                                        <div class="form-group" style="margin-top: 0.75rem;">
+                                            <label for="faq-answer">AI Synthesized Response</label>
+                                            <input type="text" id="faq-answer" class="form-input" placeholder="e.g. They are on the left corridor." required>
+                                        </div>
+                                        <button type="submit" class="submit-btn" style="margin-top: 1.25rem; width: 100%;">Seed Into Agent Knowledge</button>
+                                    </form>
+                                </div>
+
+                                <!-- FAQ Records Listing -->
+                                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                                    <h4 style="font-size: 0.95rem; color: #fff;">Active FAQ Entries (Agent Knowledge)</h4>
+                                    <div class="faq-admin-list" id="faq-records-list">
+                                        <!-- Dynamic FAQs seed -->
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- TABS CONTAINER 4: SETTINGS -->
+                        <div class="tab-content-panel" id="settings-tab">
+                            <div class="panel-header">
+                                <h3 style="font-size: 1.1rem; color: #fff;">Engine Configuration</h3>
+                                <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 700;">System Settings</span>
+                            </div>
+
+                            <div class="settings-grid">
+                                
+                                <!-- Gemini API configuration -->
+                                <div class="settings-card">
+                                    <h4 style="font-size: 0.95rem; color: var(--color-secondary);">Gemini Key Activation</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">
+                                        Paste your Google AI Studio API key below to unlock actual live Gemini reasoning and tool calling! If empty, the app runs on a highly robust offline rule-engine.
+                                    </p>
+                                    <div class="form-group" style="margin-top: 0.5rem;">
+                                        <label for="gemini-key-input">Gemini API Key</label>
+                                        <input type="password" id="gemini-key-input" class="form-input" placeholder="AIzaSy...">
+                                    </div>
+                                    <button class="submit-btn" onclick="saveGeminiApiKey()">Activate API Key</button>
+                                    <div id="key-status-indicator" style="font-size: 0.8rem; text-align: center; margin-top: 0.25rem;">
+                                        <!-- Status text -->
+                                    </div>
+                                </div>
+
+                                <!-- TTS Voice speed configuration -->
+                                <div class="settings-card">
+                                    <h4 style="font-size: 0.95rem; color: var(--color-primary);">Voice & speech synthesis</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">
+                                        Customize speech properties for the browser voice synthesis (TTS) engine.
+                                    </p>
+                                    <div class="form-group">
+                                        <label for="model-select-dropdown">Gemini Model</label>
+                                        <select id="model-select-dropdown" class="form-input">
+                                            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recommended - Instant)</option>
+                                            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Rich Reasoning)</option>
+                                            <option value="gemini-1.5-flash">Gemini 1.5 Flash</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group" style="margin-top: 0.5rem;">
+                                        <label for="speech-rate-slider">Voice Rate / Speed (1.0 = Default)</label>
+                                        <input type="range" id="speech-rate-slider" min="0.6" max="1.6" step="0.1" value="1.0" class="form-input" style="padding: 0;">
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- --- Footer --- -->
+        <footer class="app-footer">
+            <p>Designed for the <strong>Agentic Premier League</strong> Build-a-thon &copy; 2026. Made with Python &hearts; in Hyderabad.</p>
+        </footer>
+
+    </div>
+
+    <!-- Breathtaking Dynamic digital Ticket Pass Modal -->
+    <div class="ticket-modal-overlay" id="ticket-modal" onclick="closeTicketModal()">
+        <div class="ticket-card-container" onclick="event.stopPropagation()">
+            <div class="ticket-header">
+                <div class="ticket-logo-orb">
+                    <div class="mini-orb-core"></div>
+                    <div class="mini-orb-ring ring-a"></div>
+                    <div class="mini-orb-ring ring-b"></div>
+                </div>
+                <div>
+                    <div class="ticket-event-name">AGENTIC PREMIER LEAGUE</div>
+                    <div class="ticket-event-sub">HYDERABAD • THE PARK</div>
+                </div>
+            </div>
+            
+            <div class="ticket-body">
+                <div class="ticket-user-section">
+                    <div class="ticket-field-label">ATTENDEE PASS</div>
+                    <div class="ticket-user-name" id="ticket-pass-name">Amit Sharma</div>
+                    <div class="ticket-user-meta" id="ticket-pass-company">Google • Developer</div>
+                </div>
+                
+                <div class="ticket-qr-section">
+                    <!-- Inline Neon QR mock -->
+                    <svg class="ticket-qr-svg" viewBox="0 0 100 100">
+                        <rect x="10" y="10" width="20" height="20" fill="none" stroke="var(--neon-cyan)" stroke-width="4"/>
+                        <rect x="15" y="15" width="10" height="10" fill="var(--neon-cyan)"/>
+                        <rect x="70" y="10" width="20" height="20" fill="none" stroke="var(--neon-cyan)" stroke-width="4"/>
+                        <rect x="75" y="15" width="10" height="10" fill="var(--neon-cyan)"/>
+                        <rect x="10" y="70" width="20" height="20" fill="none" stroke="var(--neon-cyan)" stroke-width="4"/>
+                        <rect x="15" y="75" width="10" height="10" fill="var(--neon-cyan)"/>
+                        <!-- QR blocks -->
+                        <rect x="40" y="20" width="8" height="8" fill="var(--neon-violet)"/>
+                        <rect x="50" y="35" width="8" height="12" fill="var(--neon-cyan)"/>
+                        <rect x="35" y="50" width="12" height="8" fill="var(--neon-violet)"/>
+                        <rect x="55" y="60" width="8" height="8" fill="var(--neon-pink)"/>
+                        <rect x="70" y="70" width="15" height="15" fill="var(--neon-cyan)"/>
+                        <rect x="70" y="45" width="8" height="8" fill="var(--neon-violet)"/>
+                    </svg>
+                    <div class="ticket-pass-id" id="ticket-pass-id">PASS #APL-998221</div>
+                </div>
+            </div>
+            
+            <div class="ticket-footer">
+                <span class="ticket-badge-pill" id="ticket-pass-badge">HACKATHON SQUAD</span>
+                <button class="ticket-print-btn" onclick="window.print()">🖨️ PRINT PASS</button>
+            </div>
+            
+            <button class="ticket-close-btn" onclick="closeTicketModal()">✕</button>
+        </div>
+    </div>
+
+    <!-- Core App JS Bindings -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
